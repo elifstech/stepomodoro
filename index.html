@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stepomodoro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sol Panel -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>⏱️ stepomodoro</h1>
+                <div class="user-section">
+                    <input type="text" id="usernameInput" placeholder="Kullanıcı adınız..." maxlength="15" />
+                    <span class="user-greeting" id="userGreeting"></span>
+                </div>
+            </div>
+
+            <!-- Timer Bölümü -->
+            <div class="sidebar-section timer-section">
+                <div class="timer-circle-container">
+                    <div class="timer-circle">
+                        <div class="timer-circle-inner">
+                            <div class="timer-display" id="timerDisplay">25:00</div>
+                            <div class="timer-status" id="timerStatus">Çalışma</div>
+                        </div>
+                        <svg class="progress-ring" width="200" height="200">
+                            <circle class="progress-ring-circle" cx="100" cy="100" r="90" stroke-width="6"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" id="startBtn" onclick="startTimer()">Başla</button>
+                    <button class="btn-secondary" id="pauseBtn" onclick="pauseTimer()" style="display: none;">Duraklat</button>
+                    <button class="btn-secondary" onclick="resetTimer()">Sıfırla</button>
+                </div>
+            </div>
+
+            <!-- Ayarlar Bölümü -->
+            <div class="sidebar-section settings-section">
+                <h3>Ayarlar</h3>
+                <div class="input-group">
+                    <label for="workDuration">Çalışma (dk)</label>
+                    <input type="number" id="workDuration" min="1" max="60" value="25" />
+                </div>
+                <div class="input-group">
+                    <label for="breakDuration">Mola (dk)</label>
+                    <input type="number" id="breakDuration" min="1" max="30" value="5" />
+                </div>
+            </div>
+
+            <!-- Tema Butonu -->
+            <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Tema</button>
+        </aside>
+
+        <!-- Ana İçerik -->
+        <main class="main-content">
+            <!-- Görevler -->
+            <div class="tasks-container">
+                <div class="tasks-header">
+                    <h2>📝 Görevlerim</h2>
+                    <div class="walking-progress">
+                        <div class="progress-track">
+                            <div class="walking-dot" id="walkingDot"></div>
+                        </div>
+                        <span class="progress-label" id="progressLabel">0/0 tamamlandı</span>
+                    </div>
+                </div>
+
+                <div class="task-input-group">
+                    <input type="text" id="taskInput" placeholder="Yeni görev ekle..." />
+                    <button class="btn-primary" onclick="addTask()">+</button>
+                </div>
+
+                <div class="task-list" id="taskList">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <p>Henüz görev yok</p>
+                        <span>Yukarıdan yeni bir görev ekleyin</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sağ Panel - İstatistikler -->
+        <aside class="stats-sidebar">
+            <div class="stats-header">
+                <h3>📊 İstatistikler</h3>
+                <div class="user-display" id="userDisplay">
+                    <span class="user-icon">👤</span>
+                    <span id="displayUsername">Misafir</span>
+                </div>
+            </div>
+
+            <div class="stats-content">
+                <div class="stat-card">
+                    <span class="stat-label">Bugünkü Pomodoro</span>
+                    <span class="stat-value" id="pomodoroCount">0</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Toplam Görev</span>
+                    <span class="stat-value" id="totalTasks">0</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Tamamlanan</span>
+                    <span class="stat-value" id="completedTasks">0</span>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" id="progressBarFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0%</span>
+                </div>
+
+                <div class="motivation-section">
+                    <div class="motivation-text" id="motivationText">
+                        İlk pomodoro seansını başlat ve verimliliğine verimlilik kat!
+                    </div>
+                </div>
+
+                <!-- İletişim Kutusu -->
+                <div class="contact-section">
+                    <div class="contact-header">
+                        <h4>👨‍💻 Tasarımcı</h4>
+                    </div>
+                    <div class="contact-content">
+                        <div class="designer-info">
+                            <div class="designer-avatar">EK</div>
+                            <div class="designer-details">
+                                <span class="designer-name">Elif K.</span>
+                                <span class="designer-role">Software Developer</span>
+                            </div>
+                        </div>
+                       
+                        <a href="https://elifstech.github.io" target="_blank" class="portfolio-link">
+                            <span>🌐 Bana ulaşın!</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
